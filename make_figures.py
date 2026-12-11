@@ -16,8 +16,12 @@ plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "
 # ---------------- Figure 2: worst-annotator coverage ----------------
 S = pd.read_csv(f"{W}/ac_confirm_summary.tsv", sep="\t"); S = S[S.alpha == 0.1]
 p = S.pivot(index="task", columns="method", values="worst").sort_values("C1", ascending=False)
-lab = [t.replace("ISP bin ", "ISP-MED ").replace("ISP axis", "ISP-MED axis (multiclass)").replace("ISP rhythm", "ISP-MED rhythm (multiclass)").replace("VTaC true alarm", "VTaC: true VT alarm") for t in p.index]
-fig, ax = plt.subplots(figsize=(6.9, 5.0)); y = np.arange(len(p))
+NAMES = {"1AVB": "First-degree AV block", "AFIB": "Atrial fibrillation", "AXHOR": "Horizontal axis", "AXNOR": "Normal axis", "AXVER": "Vertical axis",
+         "CLBBB": "Complete LBBB", "CRBBB": "Complete RBBB", "INVT": "T-wave inversion", "IRBBB": "Incomplete RBBB", "LAD": "Left axis deviation",
+         "LAFB": "LAFB", "LVH": "LVH", "PVC": "PVC", "QWAVE": "Q waves", "SARRH": "Sinus arrhythmia", "SBRAD": "Sinus bradycardia", "SR": "Sinus rhythm",
+         "STACH": "Sinus tachycardia", "TACHO": "Tachycardia", "ISP axis": "QRS axis (multiclass)", "ISP rhythm": "Rhythm (multiclass)", "VTaC true alarm": "VTaC true alarm"}
+lab = [NAMES[t.replace("ISP bin ", "")] for t in p.index]  # same task names as Table 2 of the paper
+fig, ax = plt.subplots(figsize=(5.6, 4.6)); y = np.arange(len(p))
 ax.axvline(0.9, color="0.6", lw=0.8, ls="--", zorder=0)
 ax.hlines(y, p.C0, p.C2, color="0.85", lw=1, zorder=1)
 ax.scatter(p.C0, y, s=18, facecolor="white", edgecolor="#8c8c8c", lw=0.9, zorder=2, label="Majority-label calibration")
@@ -25,7 +29,6 @@ ax.scatter(p.C1, y, s=18, color="#7aa6c2", zorder=3, label="Pooled-annotator cal
 ax.scatter(p.C2, y, s=22, color="#c2410c", zorder=4, label="Annotator-wise calibration (proposed)")
 ax.set_yticks(y); ax.set_yticklabels(lab); ax.invert_yaxis(); ax.set_xlim(0.58, 0.93)
 ax.set_xlabel("Coverage of the least-covered annotator (target 0.90, dashed)")
-ax.set_title("Only annotator-wise calibration reaches the 0.90 target for every annotator, in all 22 tasks", loc="left")
 ax.legend(loc="upper left", frameon=False, handletextpad=0.3)
 fig.savefig(f"{FIG}/worst_annotator_coverage.png"); plt.close(fig)
 
@@ -41,7 +44,7 @@ for f in range(5):
 P = np.c_[1 - p1, p1]; ii, jj = np.where(Y >= 0); sc = 1 - P[ii, Y[ii, jj]]
 al = 0.1; taus = {a: qh(sc[jj == a], al) for a in range(7)}; tpool = qh(sc, al); tmax = max(taus.values()); amax = max(taus, key=taus.get)
 
-fig = plt.figure(figsize=(7.2, 3.4)); gs = fig.add_gridspec(1, 2, width_ratios=[1.2, 1], wspace=0.32)
+fig = plt.figure(figsize=(6.1, 3.1)); gs = fig.add_gridspec(1, 2, width_ratios=[1.2, 1], wspace=0.32)
 ax = fig.add_subplot(gs[0]); ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
 def box(x, y, w, h, t, fc="#f2f2f2", ec="#8a8a8a", bold=False):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.2", fc=fc, ec=ec, lw=0.8))
@@ -51,7 +54,7 @@ def arr(x0, y0, x1, y1):
 box(0.0, 8.3, 4.5, 1.6, "Calibration ECGs,\neach read by several\ncardiologists")
 box(5.5, 8.3, 4.5, 1.6, "Score of each label\ns(x, y) = 1 − p̂(y | x)"); arr(4.5, 9.1, 5.5, 9.1)
 xs = [0.0, 3.35, 7.2]; w = 2.8
-for x, t in zip(xs, ["Cardiologist 1\nthreshold τ₁", "Cardiologist 2\nthreshold τ₂", "Cardiologist K\nthreshold τₖ"]):
+for x, t in zip(xs, ["Reader 1\nthreshold τ₁", "Reader 2\nthreshold τ₂", "Reader K\nthreshold τₖ"]):
     box(x, 5.3, w, 1.7, t, fc="#e8f0f6", ec="#7aa6c2")
 ax.plot([7.75, 7.75], [8.3, 7.65], color="#555555", lw=0.8); ax.plot([1.4, 8.6], [7.65, 7.65], color="#555555", lw=0.8)
 for x in xs: arr(x + w / 2, 7.65, x + w / 2, 7.0)
@@ -72,7 +75,7 @@ bx.text(tmax, 1.02, "max τₐ", color="#c2410c", fontsize=7, ha="left", va="bot
 bx.text(0.02, 0.905, "0.90", fontsize=7, color="0.4", transform=bx.get_yaxis_transform(), va="bottom")
 bx.set_xlabel("Score s(x, yₐ) of a cardiologist's label"); bx.set_ylabel("Fraction of that cardiologist's\nlabels with score ≤ threshold")
 bx.set_xlim(0, 1); bx.set_ylim(0.4, 1.0)
-bx.text(0.98, 0.06, "orange: least-covered cardiologist\ndashed blue: all labels pooled\ngrey: other cardiologists", transform=bx.transAxes, fontsize=7, ha="right", va="bottom", color="0.3")
+bx.text(0.17, 0.06, "orange: least covered\ndashed blue: pooled\ngrey: other readers", transform=bx.transAxes, fontsize=7, ha="left", va="bottom", color="0.3")
 bx.text(-0.22, 1.02, "b", transform=bx.transAxes, fontweight="bold", fontsize=10, va="bottom")
 fig.savefig(f"{FIG}/method_schematic.png"); plt.close(fig)
 print("figures written to", FIG, "| LVH thresholds: pooled", round(tpool, 3), "max", round(tmax, 3))

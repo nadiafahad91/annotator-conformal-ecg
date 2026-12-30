@@ -1,0 +1,2 @@
+task	n_pool_events	n_pool_records	labels_pool	labels_a0	labels_a1	labels_a2	labels_a3	labels_a4	labels_a5	auc_adj	auc_a0	auc_a1	auc_a2	auc_a3	auc_a4	c3_innerval_labels_a0	c3_innerval_labels_a1	c3_innerval_labels_a2	c3_innerval_labels_a3	c3_innerval_labels_a4	c3_innerval_labels_a5
+VTaC true alarm	977	452	1901	676	920	189	74	40	2	0.9285978942168155	0.9459439643885835	0.925641922121943	0.8636473429951691	0.8441692466460269	0.974937343358396	433	603	137	38	36	2

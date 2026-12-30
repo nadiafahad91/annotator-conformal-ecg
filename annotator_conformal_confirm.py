@@ -2,7 +2,7 @@
 import os, ast, numpy as np, pandas as pd, torch
 from collections import Counter
 from sklearn.linear_model import LogisticRegression
-W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "work")))
+W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work")))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ispmed_conformal.py")).read().split("out = []")[0])  # M, docs, L, E, fold, task_labels, qhat
 
 def qh(s, a):

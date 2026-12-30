@@ -2,7 +2,7 @@
 # per-lead median removed, clipped to +/-10 mV. Output: work/ispmed_out/X.npy (records in map_file.csv order).
 import os, numpy as np, pandas as pd, scipy.signal
 
-W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "work")))
+W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work")))
 D = f"{W}/.cache/mxecg/x/ecg_dataset"; OUT = f"{W}/ispmed_out"; os.makedirs(OUT, exist_ok=True)
 M = pd.read_csv(f"{D}/map_file.csv", sep=";")
 X = []

@@ -1,15 +1,15 @@
 # Draws the two paper figures from the analysis outputs.
 #   Figure 1: method schematic (a) and per-cardiologist score distributions for LVH (b)
 #   Figure 2: worst-annotator coverage across the 22 tasks at alpha = 0.1
-# Run after annotator_conformal_confirm.py. Writes the two PNG files beside this script.
+# Run after annotator_conformal_confirm.py. Writes figures/ in the repository root.
 import os, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(HERE, "work")))
-FIG = os.path.abspath(HERE); os.makedirs(FIG, exist_ok=True)
+W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(HERE, "..", "work")))
+FIG = os.path.abspath(os.path.join(HERE, "..", "figures")); os.makedirs(FIG, exist_ok=True)
 plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "xtick.labelsize": 7, "ytick.labelsize": 7,
                      "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 400, "savefig.bbox": "tight"})
 

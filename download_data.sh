@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Downloads the three public datasets into work/.cache/ (about 6 GB in total).
-# Run from the repository root:  bash download_data.sh
+# Run from the repository root:  bash scripts/download_data.sh
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")" && pwd)"; C="${CS_WORKDIR:-$ROOT/work}/.cache"; mkdir -p "$C"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; C="${CS_WORKDIR:-$ROOT/work}/.cache"; mkdir -p "$C"
 
 # 1) ISP-MED multi-expert ECG dataset (Zenodo, CC BY-NC 4.0), about 310 MB
 mkdir -p "$C/mxecg/x"

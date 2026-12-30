@@ -5,7 +5,7 @@
 import os, glob, time, numpy as np, pandas as pd, scipy.io, scipy.signal, torch, torch.nn as nn, torch.nn.functional as F
 from sklearn.metrics import roc_auc_score, f1_score
 from scipy.stats import spearmanr
-W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "work"))); D = f"{W}/.cache/cinc21/training"; OUT = f"{W}/ecg_lf_out"; os.makedirs(OUT, exist_ok=True)
+W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work"))); D = f"{W}/.cache/cinc21/training"; OUT = f"{W}/ecg_lf_out"; os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count()); rng0 = np.random.default_rng(0)
 EQ = {"59118001": "713427006", "63593006": "284470004", "17338001": "427172004"}
 SITES = {"ptb-xl": "PTB-XL", "cpsc_2018": "CPSC", "cpsc_2018_extra": "CPSC-Extra", "georgia": "Georgia", "chapman_shaoxing": "Chapman", "ningbo": "Ningbo"}

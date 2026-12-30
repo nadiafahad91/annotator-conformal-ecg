@@ -9,7 +9,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 
-W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "work"))); V = f"{W}/.cache/vtac"; AW = f"{V}/aw"; OUT = f"{W}/vtac_out"; os.makedirs(OUT, exist_ok=True)
+W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work"))); V = f"{W}/.cache/vtac"; AW = f"{V}/aw"; OUT = f"{W}/vtac_out"; os.makedirs(OUT, exist_ok=True)
 torch.set_num_threads(os.cpu_count())
 E = pd.read_csv(f"{V}/event_labels.csv"); S = pd.read_csv(f"{V}/benchmark_data_split.csv")
 E = E.merge(S[["event", "split"]], on="event"); E["y"] = E.decision.astype(str).str.lower().map({"true": 1, "false": 0}).astype(int)

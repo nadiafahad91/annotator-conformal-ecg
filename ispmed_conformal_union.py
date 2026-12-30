@@ -1,5 +1,5 @@
 import os, numpy as np, pandas as pd
-W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "work")))
+W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work")))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ispmed_conformal.py")).read().split("out = []")[0])
 def base_probs(Y, idx_fit, idx_pred, K):
     ii, jj = np.where(Y[idx_fit] >= 0); m = LogisticRegression(C=0.1, max_iter=3000).fit(E[idx_fit][ii], Y[idx_fit][ii, jj])

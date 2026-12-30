@@ -2,7 +2,7 @@
 import os, ast, numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as F
 from collections import Counter
 from sklearn.linear_model import LogisticRegression
-W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "work"))); D = f"{W}/.cache/mxecg/x/ecg_dataset"
+W = os.environ.get("CS_WORKDIR", os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work"))); D = f"{W}/.cache/mxecg/x/ecg_dataset"
 M = pd.read_csv(f"{D}/map_file.csv", sep=";"); docs = [f"doctor{i}" for i in range(1, 8)]
 L = {d: M[d].apply(ast.literal_eval) for d in docs}
 X = np.load(f"{W}/ispmed_out/X.npy")

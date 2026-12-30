@@ -75,7 +75,8 @@ not registered with a third party.
 ## Results
 
 - `results_revision/table_main_alpha0.1.tsv`: Table 3 of the paper.
-- `results_revision/supplement/`: Supplementary Tables S2 to S10 in full (per-annotator coverage, all methods
+- `results_revision/supplement/Supplementary_Material.pdf`: the Supplementary Material of the paper (Tables S1 to S10).
+- `results_revision/supplement/*.tsv`: Supplementary Tables S2 to S10 in full (per-annotator coverage, all methods
   at alpha = 0.05, 0.1 and 0.2, paired differences, sensitivity analyses, AUROC, first-version results).
 - `results_revision/summaries/`: the summaries written by the revision scripts.
 - `results/`: results of the first version (out-of-fold design), kept for comparison.
